@@ -1,0 +1,16 @@
+---
+interface Props {
+  region?: 'IN';
+}
+const { region = 'IN' } = Astro.props;
+---
+
+{region === 'IN' && (
+  <aside aria-label="Crisis support" class="not-prose my-6 rounded-lg border-2 border-red-400 bg-red-50 p-4 text-red-950 dark:border-red-700 dark:bg-red-950/40 dark:text-red-50">
+    <p class="m-0 text-base font-semibold">If you are in danger now, get help now</p>
+    <ul class="mt-2 mb-0 list-disc space-y-1 pl-5 text-sm">
+      <li>Emergency: call <a class="font-semibold underline" href="tel:112">112</a> or go to the nearest hospital emergency department.</li>
+      <li>Tele-MANAS (free, any time, many languages): <a class="font-semibold underline" href="tel:14416">14416</a> or <a class="font-semibold underline" href="tel:18008914416">1-800-891-4416</a>.</li>
+    </ul>
+  </aside>
+)}

@@ -1,0 +1,22 @@
+---
+import { pagePath } from '@/lib/pagination';
+import { hubHref } from '@/lib/site';
+
+interface Props {
+  base: string;
+  page: number;
+  pages: number;
+}
+const { base, page, pages } = Astro.props;
+const link = 'rounded-md border px-3 py-2 text-sm hover:bg-muted';
+---
+
+{pages > 1 && (
+  <nav aria-label="Pages" class="mt-8 flex flex-wrap items-center gap-2">
+    {page > 1 && <a class={link} href={hubHref(pagePath(base, page - 1))} rel="prev">Previous</a>}
+    {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
+      <a class:list={[link, n === page && 'bg-muted font-semibold']} href={hubHref(pagePath(base, n))} aria-current={n === page ? 'page' : undefined}>{n}</a>
+    ))}
+    {page < pages && <a class={link} href={hubHref(pagePath(base, page + 1))} rel="next">Next</a>}
+  </nav>
+)}

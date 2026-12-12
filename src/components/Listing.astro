@@ -1,0 +1,37 @@
+---
+import PageAds from '@/components/PageAds';
+import Pager from '@/components/Pager.astro';
+import PostList from '@/components/PostList.astro';
+import HubLayout from '@/layouts/HubLayout.astro';
+import { PAGE_SIZE, pageCount, pageItems } from '@/lib/pagination';
+import type { Post } from '@/lib/posts';
+
+interface Props {
+  title: string;
+  description: string;
+  base: string;
+  page: number;
+  posts: readonly Post[];
+  crumbs: { label: string; href: string }[];
+  showCategory?: boolean;
+  jsonLd?: Record<string, unknown>[];
+  heading?: string;
+}
+const { title, description, base, page, posts, crumbs, showCategory, jsonLd, heading } = Astro.props;
+const pages = pageCount(posts.length, PAGE_SIZE);
+const shown = pageItems(posts, page, PAGE_SIZE);
+const h1 = page > 1 ? `${title} (page ${page})` : title;
+const sensitive = shown.some((post) => post.sensitive);
+---
+
+<HubLayout title={h1} description={description} crumbs={crumbs} jsonLd={jsonLd}>
+  <article>
+    <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">{h1}</h1>
+    <p class="mt-2 text-lg text-muted-foreground">{description}</p>
+    <div class="mt-6"><slot /></div>
+    {heading && <h2 id="latest" class="mt-8 mb-3 scroll-mt-4 text-xl font-semibold">{heading}</h2>}
+    <div class:list={[!heading && 'mt-6']}><PostList posts={shown} showCategory={showCategory} /></div>
+    <Pager base={base} page={page} pages={pages} />
+    {!sensitive && <PageAds client:idle />}
+  </article>
+</HubLayout>

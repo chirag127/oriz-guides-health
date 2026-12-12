@@ -4,7 +4,7 @@
 // Measurement rule (same as round18/public-sites.md and oriz-pdf/scripts/check-budget.ts):
 // - First-load JS = every <script src="*.js"> plus every <link rel="preload|modulepreload" href="*.js">
 //   on the page, plus the static ES imports they pull in, followed recursively and deduplicated per page.
-// - URLs under /blog/health/_next/ (basePath, see next.config.ts) map to files under out/_next/.
+// - URLs under /blog/health/_astro/ (basePath, see next.config.ts) map to files under out/_astro/.
 // - <script nomodule> is skipped: modern browsers never load it.
 // - Inline <script> bodies count too, except JSON (application/ld+json, JSON data) and the Next.js RSC
 //   payload (self.__next_f.push(...)). round18 listed the RSC payload separately, so it is printed as info
@@ -19,7 +19,7 @@ import { gzipSync } from 'node:zlib';
 
 const BUDGET_BYTES = 300 * 1024;
 const BASE_PATH = '/blog/health';
-const PREFIXES: readonly string[] = [`${BASE_PATH}/_next/`];
+const PREFIXES: readonly string[] = [`${BASE_PATH}/_astro/`];
 const out = resolve(process.cwd(), process.argv[2] ?? 'out');
 
 if (!existsSync(out)) {

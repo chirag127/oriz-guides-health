@@ -1,0 +1,37 @@
+@import '@chirag127/oriz-design/globals.css';
+@source '../../node_modules/@chirag127/oriz-shell/src';
+@plugin '@tailwindcss/typography';
+
+html {
+  font-size: 18px;
+  scroll-padding-top: 1rem;
+}
+body {
+  font-family: var(--font-sans);
+  line-height: 1.6;
+}
+
+/* Full-width layout; reading text keeps about 70 characters per line. */
+.prose :where(p, li, blockquote) {
+  max-width: 70ch;
+}
+.prose :where(table) {
+  display: block;
+  overflow-x: auto;
+}
+.prose :where(h2, h3) {
+  scroll-margin-top: 1rem;
+}
+.prose :where(a) {
+  text-underline-offset: 3px;
+}
+
+[popover] {
+  inset: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

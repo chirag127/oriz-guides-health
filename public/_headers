@@ -1,5 +1,2 @@
-/blog/health/_next/static/*
+/blog/health/_astro/*
   Cache-Control: public, max-age=31536000, immutable
-
-/blog/health/pagefind/*
-  Cache-Control: public, max-age=3600

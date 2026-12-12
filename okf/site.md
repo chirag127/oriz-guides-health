@@ -1,6 +1,6 @@
 ---
 type: Reference
-description: How the health hub site is built, served and deployed (Next.js static export, build-time MDX, assets-only Worker), with commands and known gaps.
+description: How the health hub site is built, served and deployed (Astro 7 static site, build-time MDX, assets-only Worker), with commands and known gaps.
 tags: [site, nextjs, mdx, cloudflare, commands]
 generated:
   by: claude

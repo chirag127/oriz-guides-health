@@ -1,0 +1,11 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  definition: string;
+}
+const { id, title, definition } = Astro.props;
+const popoverId = `term-${id}`;
+---
+
+<button type="button" popovertarget={popoverId} class="cursor-help border-0 bg-transparent p-0 font-[inherit] text-[length:inherit] text-inherit underline decoration-dotted underline-offset-4 hover:decoration-solid"><slot /></button><span id={popoverId} popover="auto" role="note" class="m-auto max-w-sm rounded-lg border bg-popover p-4 text-sm text-popover-foreground shadow-lg"><strong class="block">{title}</strong><span class="mt-1 block">{definition}</span></span>

@@ -1,0 +1,35 @@
+---
+import Listing from '@/components/Listing.astro';
+import { getAllPosts } from '@/lib/posts';
+import { homeJsonLd } from '@/lib/seo';
+import { hubHref, SITE_TAGLINE } from '@/lib/site';
+import { CATEGORIES, categoryPath } from '@/lib/taxonomy';
+
+const posts = getAllPosts();
+const count = (slug: string) => posts.filter((p) => p.category === slug).length;
+---
+
+<Listing
+  title="Health, fitness and wellbeing"
+  description={`${SITE_TAGLINE} Every guide cites primary sources and shows when it was last checked.`}
+  base="/"
+  page={1}
+  posts={posts}
+  crumbs={[]}
+  heading="Latest guides"
+  jsonLd={homeJsonLd()}
+>
+  <section aria-label="Topics">
+    <h2 id="topics" class="mt-0 mb-3 scroll-mt-4 text-xl font-semibold">Topics</h2>
+    <ul class="m-0 grid list-none gap-4 p-0 [grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))]">
+      {CATEGORIES.map((c) => (
+        <li>
+          <a href={hubHref(categoryPath(c.slug))} class="flex h-full flex-col rounded-lg border bg-card p-4 hover:bg-muted">
+            <span class="text-lg font-semibold">{c.title}</span>
+            <span class="text-sm text-muted-foreground">{count(c.slug)} guides</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Listing>

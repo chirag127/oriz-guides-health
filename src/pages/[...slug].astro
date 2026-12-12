@@ -1,0 +1,139 @@
+---
+import { getEntry, render } from 'astro:content';
+import Listing from '@/components/Listing.astro';
+import PageAds from '@/components/PageAds';
+import PostList from '@/components/PostList.astro';
+import Callout from '@/components/mdx/Callout.astro';
+import Chart from '@/components/mdx/Chart.astro';
+import CrisisBox from '@/components/mdx/CrisisBox.astro';
+import Mermaid from '@/components/mdx/Mermaid.astro';
+import NotAdvice from '@/components/mdx/NotAdvice.astro';
+import Term from '@/components/mdx/Term.astro';
+import ToolLink from '@/components/mdx/ToolLink.astro';
+import HubLayout from '@/layouts/HubLayout.astro';
+import { formatDate } from '@/lib/format';
+import { pagePath } from '@/lib/pagination';
+import { getAllPosts } from '@/lib/posts';
+import { relatedPosts } from '@/lib/related';
+import { allHubStaticParams, resolveHubRoute } from '@/lib/routes';
+import { postJsonLd } from '@/lib/seo';
+import { AUTHOR_URL, hubHref } from '@/lib/site';
+import { categoryPath, findCategory, findSubcategory, subcategoryPath } from '@/lib/taxonomy';
+
+export function getStaticPaths() {
+  return allHubStaticParams().map((p) => ({ params: { slug: p.slug.join('/') } }));
+}
+
+const segments = (Astro.params.slug ?? '').split('/').filter(Boolean);
+const route = resolveHubRoute(segments);
+if (!route) throw new Error(`No route for ${segments.join('/')}`);
+const all = getAllPosts();
+const home = { label: 'Health', href: hubHref('/') };
+const hostOf = (url: string) => {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return url;
+  }
+};
+
+let post;
+let Content;
+let toc: { id: string; label: string }[] = [];
+if (route.kind === 'post') {
+  post = route.post;
+  const entry = await getEntry('posts', post.slug);
+  if (!entry) throw new Error(`Missing content entry for ${post.slug}`);
+  const rendered = await render(entry);
+  Content = rendered.Content;
+  toc = rendered.headings.filter((h) => h.depth === 2).map((h) => ({ id: h.slug, label: h.text }));
+}
+---
+
+{route.kind === 'post' && post && Content && (() => {
+  const category = findCategory(post.category);
+  const sub = findSubcategory(post.category, post.subcategory);
+  if (!category || !sub) throw new Error(`${post.file}: unknown category`);
+  const crumbs = [
+    home,
+    { label: category.title, href: hubHref(categoryPath(category.slug)) },
+    { label: sub.title, href: hubHref(subcategoryPath(category.slug, sub.slug)) },
+    { label: post.title, href: hubHref(`/${post.slug}/`) },
+  ];
+  const related = relatedPosts(post, all, 4);
+  return (
+    <HubLayout title={post.title} description={post.description} crumbs={crumbs} toc={toc} jsonLd={postJsonLd(post)}>
+      <article class="min-w-0">
+        <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">{post.title}</h1>
+        <p class="mt-2 text-lg text-muted-foreground">{post.description}</p>
+        <p class="mt-1 text-sm text-muted-foreground">
+          By <a href={AUTHOR_URL} class="underline">{post.author}</a> · Updated <time datetime={post.updated}>{formatDate(post.updated)}</time> · Last checked <time datetime={post.lastChecked}>{formatDate(post.lastChecked)}</time> · {post.readingMinutes} min read
+        </p>
+        <section aria-label="Summary" class="my-6 rounded-xl border bg-card p-4 shadow-xs">
+          <p class="mt-0 mb-1 font-semibold">TL;DR</p>
+          <p class="m-0 text-base">{post.tldr}</p>
+        </section>
+        <div class="oriz-reading prose prose-neutral max-w-none dark:prose-invert">
+          <Content components={{ NotAdvice, CrisisBox, Callout, ToolLink, Chart, Mermaid, Term }} />
+        </div>
+        <section aria-labelledby="sources-heading" class="mt-10 border-t pt-6">
+          <h2 id="sources-heading" class="mt-0 mb-3 text-xl font-semibold">Sources</h2>
+          <ol class="m-0 space-y-1 pl-5 text-sm">
+            {post.sources.map((s) => <li><a href={s} rel="noopener" class="break-all underline">{hostOf(s)}</a></li>)}
+          </ol>
+        </section>
+        {related.length > 0 && (
+          <section aria-labelledby="related-heading" class="mt-10">
+            <h2 id="related-heading" class="mt-0 mb-4 text-xl font-semibold">Related guides</h2>
+            <PostList posts={related} />
+          </section>
+        )}
+        {!post.sensitive && <PageAds client:idle />}
+      </article>
+    </HubLayout>
+  );
+})()}
+
+{route.kind === 'home-page' && (
+  <Listing
+    title="Latest health guides"
+    description="All health guides, newest first."
+    base="/"
+    page={route.page}
+    posts={all}
+    crumbs={[home, { label: `Page ${route.page}`, href: hubHref(pagePath('/', route.page)) }]}
+  />
+)}
+
+{route.kind === 'category' && (
+  <Listing
+    title={route.category.title}
+    description={route.category.description}
+    base={categoryPath(route.category.slug)}
+    page={route.page}
+    posts={all.filter((p) => p.category === route.category.slug)}
+    crumbs={[home, { label: route.category.title, href: hubHref(categoryPath(route.category.slug)) }]}
+  >
+    <ul class="m-0 flex list-none flex-wrap gap-2 p-0" aria-label="Subcategories">
+      {route.category.subcategories.map((s) => (
+        <li><a href={hubHref(subcategoryPath(route.category.slug, s.slug))} class="inline-block rounded-full border px-3 py-1 text-sm hover:bg-muted">{s.title}</a></li>
+      ))}
+    </ul>
+  </Listing>
+)}
+
+{route.kind === 'subcategory' && (
+  <Listing
+    title={route.subcategory.title}
+    description={`Guides on ${route.subcategory.title.toLowerCase()}, part of ${route.category.title.toLowerCase()}.`}
+    base={subcategoryPath(route.category.slug, route.subcategory.slug)}
+    page={route.page}
+    showCategory={false}
+    posts={all.filter((p) => p.category === route.category.slug && p.subcategory === route.subcategory.slug)}
+    crumbs={[
+      home,
+      { label: route.category.title, href: hubHref(categoryPath(route.category.slug)) },
+      { label: route.subcategory.title, href: hubHref(subcategoryPath(route.category.slug, route.subcategory.slug)) },
+    ]}
+  />
+)}

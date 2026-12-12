@@ -8,7 +8,7 @@ license: "MIT"
 # Oriz health blog knowledge
 
 - [Decisions](decisions.md): taxonomy, frontmatter, YMYL and sensitive rules, MDX components the shell must provide, migration choices and what is still pending.
-- [Site](site.md): Next.js static export, build-time MDX, ads and consent, Worker hosting, commands and gotchas.
+- [Site](site.md): Astro 7 static site, build-time MDX, ads and consent, Worker hosting, commands and gotchas.
 
 ## Location (2026-12-11)
 

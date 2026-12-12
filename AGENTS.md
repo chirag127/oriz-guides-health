@@ -14,9 +14,7 @@ Read `okf/index.md` first for content rules, layout and commands.
 ## Stack
 
 - Next.js 16.5.1 static export (`output: 'export'`, `trailingSlash: true`, `basePath: '/blog/health'`).
-- Build-time MDX compilation (`@mdx-js/mdx` + `fumadocs-core` heading/TOC/GFM plugins + local remark plugins for Mermaid, glossary popovers, hub links and `<NotAdvice>` metadata).
-- Shared shell and packages vendored in `vendor/` from `oriz-kit`: `@chirag127/layout`, `@chirag127/seo`, `@chirag127/consent`, `@chirag127/ads`.
-- Lazy `recharts` bar charts and lazy `mermaid` diagrams (loaded only near the viewport).
+- MDX via `@astrojs/mdx` with local remark plugins (Mermaid, glossary popovers, hub links, `<NotAdvice>` metadata). Shell from `@chirag127/oriz-shell` and `@chirag127/oriz-design` (file: links to oriz-kit); consent and ads still vendored.
 - Pagefind search indexed into `out/pagefind/`.
 - Assets-only Cloudflare Worker (`wrangler.jsonc`, `assets.base_path: "/blog/health"`, `not_found_handling: "404-page"`, `run_worker_first: false`, file count limit < 19,000).
 
@@ -24,10 +22,10 @@ Read `okf/index.md` first for content rules, layout and commands.
 
 | Job | Command |
 | --- | --- |
-| Type-check | `pnpm typecheck` |
-| Lint and format | `pnpm lint` / `pnpm format` |
-| Unit tests | `pnpm test` |
-| Build, Pagefind and file-count check | `pnpm build` |
-| JS budget (300 KB gzip/page) | `pnpm check:budget` |
-| Local preview | `pnpm preview` |
-| Deploy | `pnpm deploy` |
+| Type-check | `npm run typecheck` |
+| Lint and format | `npm run lint` / `npm run format` |
+| Unit tests | `npm test` |
+| Build, Pagefind and file-count check | `npm run build` |
+| JS budget (300 KB gzip/page) | `npm run check:budget` |
+| Local preview | `npm run preview` |
+| Deploy | `npm run deploy` |

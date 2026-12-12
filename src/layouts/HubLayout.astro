@@ -1,0 +1,51 @@
+---
+import '@/styles/global.css';
+import Base from '@chirag127/oriz-shell/BaseLayout.astro';
+import Footer from '@chirag127/oriz-shell/Footer.astro';
+import Header from '@chirag127/oriz-shell/Header.astro';
+import Consent from '@/components/Consent';
+import HubSidebar from '@/components/HubSidebar.astro';
+import { categoryLinks, headerNav, moreLinks } from '@/lib/nav';
+import { hubHref, PRIVACY_URL, SITE_NAME, SITE_TAGLINE, SITE_URL } from '@/lib/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  jsonLd?: Record<string, unknown>[];
+  crumbs?: { label: string; href: string }[];
+  toc?: { id: string; label: string }[];
+  noindex?: boolean;
+}
+const { title, description = SITE_TAGLINE, jsonLd = [], crumbs = [], toc = [], noindex = false } = Astro.props;
+const more = [...moreLinks, { label: 'Privacy policy', href: PRIVACY_URL }];
+---
+
+<Base
+  title={`${title} | ${SITE_NAME}`}
+  description={description}
+  siteName={SITE_NAME}
+  siteUrl={SITE_URL}
+  jsonLd={jsonLd}
+  breadcrumbs={crumbs}
+  noindex={noindex}
+>
+  <link slot="head" rel="icon" type="image/svg+xml" href={hubHref('/favicon.svg')} />
+  <meta slot="head" property="og:image" content={`${SITE_URL}og-default.png`} />
+  <Header slot="header" name="Oriz Health" homeHref={hubHref('/')} section="Health" nav={headerNav} tools={categoryLinks} />
+  <div class="flex w-full flex-col lg:flex-row lg:gap-8">
+    <HubSidebar toc={toc} />
+    <div class="min-w-0 flex-1"><slot /></div>
+  </div>
+  <Footer
+    slot="footer"
+    name="Oriz Health"
+    blurb="Sourced, plain-language health guides for India. General information, not medical advice."
+    sectionTitle="Health"
+    links={headerNav}
+    toolsTitle="Health topics"
+    tools={categoryLinks}
+    more={more}
+    credit="In a crisis in India, call 112 or Tele-MANAS 14416."
+  />
+  <Consent slot="body-end" client:idle />
+</Base>

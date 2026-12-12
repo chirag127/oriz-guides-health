@@ -1,0 +1,38 @@
+---
+import { formatDate } from '@/lib/format';
+import type { Post } from '@/lib/posts';
+import { hubHref } from '@/lib/site';
+import { findCategory, findSubcategory } from '@/lib/taxonomy';
+
+interface Props {
+  posts: readonly Post[];
+  showCategory?: boolean;
+}
+const { posts, showCategory = true } = Astro.props;
+---
+
+{posts.length === 0 ? (
+  <p class="text-muted-foreground">No guides here yet. New posts are added every week.</p>
+) : (
+  <ul class="m-0 grid list-none gap-4 p-0 [grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr))]">
+    {posts.map((post) => {
+      const category = findCategory(post.category);
+      const sub = findSubcategory(post.category, post.subcategory);
+      return (
+        <li class="m-0">
+          <a href={hubHref(`/${post.slug}/`)} class="flex h-full flex-col gap-2 rounded-lg border bg-card p-4 text-card-foreground hover:bg-muted">
+            <span class="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+              {post.type === 'pillar' && <span class="rounded-full border px-2 py-0.5 text-xs font-medium text-foreground">Full guide</span>}
+              <span>{showCategory ? category?.title : sub?.title}</span>
+            </span>
+            <span class="text-lg font-semibold leading-snug">{post.title}</span>
+            <span class="line-clamp-3 text-sm text-muted-foreground">{post.description}</span>
+            <span class="mt-auto text-sm text-muted-foreground">
+              Updated <time datetime={post.updated}>{formatDate(post.updated)}</time> · {post.readingMinutes} min read
+            </span>
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+)}

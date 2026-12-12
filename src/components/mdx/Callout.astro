@@ -1,0 +1,18 @@
+---
+interface Props {
+  type?: 'info' | 'tip' | 'warning';
+  title?: string;
+}
+const { type = 'info', title } = Astro.props;
+const STYLE = {
+  info: { box: 'border-sky-300 bg-sky-50 text-sky-950 dark:border-sky-800 dark:bg-sky-950/40 dark:text-sky-50', label: 'Note' },
+  tip: { box: 'border-emerald-300 bg-emerald-50 text-emerald-950 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-50', label: 'Tip' },
+  warning: { box: 'border-amber-400 bg-amber-50 text-amber-950 dark:border-amber-700 dark:bg-amber-950/40 dark:text-amber-50', label: 'Warning' },
+};
+const style = STYLE[type];
+---
+
+<aside aria-label={title ?? style.label} class:list={['my-6 rounded-lg border p-4 [&>*:first-child]:mt-0 [&>*:last-child]:mb-0', style.box]}>
+  <p class="mt-0 mb-2 font-semibold">{title ?? style.label}</p>
+  <slot />
+</aside>
