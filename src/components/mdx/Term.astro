@@ -1,4 +1,5 @@
 ---
+import { buttonVariants } from '@chirag127/oriz-shell/ui/button';
 interface Props {
   id: string;
   title: string;
@@ -6,6 +7,7 @@ interface Props {
 }
 const { id, title, definition } = Astro.props;
 const popoverId = `term-${id}`;
+const trigger = buttonVariants({ variant: 'link', className: 'h-auto cursor-help p-0 text-[length:inherit] font-[inherit] text-inherit underline decoration-dotted underline-offset-4 hover:decoration-solid' });
 ---
 
-<button type="button" popovertarget={popoverId} class="cursor-help border-0 bg-transparent p-0 font-[inherit] text-[length:inherit] text-inherit underline decoration-dotted underline-offset-4 hover:decoration-solid"><slot /></button><span id={popoverId} popover="auto" role="note" class="m-auto max-w-sm rounded-lg border bg-popover p-4 text-sm text-popover-foreground shadow-lg"><strong class="block">{title}</strong><span class="mt-1 block">{definition}</span></span>
+<button type="button" popovertarget={popoverId} class={trigger}><slot /></button><span id={popoverId} popover="auto" role="note" class="m-auto max-w-sm rounded-lg border bg-popover p-4 text-sm text-popover-foreground shadow-lg"><strong class="block">{title}</strong><span class="mt-1 block">{definition}</span></span>

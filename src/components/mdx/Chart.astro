@@ -1,4 +1,6 @@
 ---
+import { Card, CardContent, CardHeader, CardTitle } from '@chirag127/oriz-shell/ui/card';
+
 interface Datum {
   label: string;
   value: number;
@@ -18,25 +20,29 @@ const max = Math.max(...rows.map((r) => r.value), 1);
 const fmt = (n: number) => n.toLocaleString('en-IN');
 ---
 
-<figure class="not-prose my-8 rounded-lg border bg-card p-4 text-card-foreground">
-  <figcaption class="mb-3 text-sm font-semibold">{title}</figcaption>
-  <div role="img" aria-label={`Bar chart: ${title}`} class="grid gap-2">
-    {rows.map((row) => (
-      <div class="grid grid-cols-[minmax(6rem,10rem)_1fr_auto] items-center gap-3 text-sm">
-        <span>{row.label}</span>
-        <span class="block h-4 rounded-r bg-muted"><span class="block h-4 rounded-r bg-primary" style={`width:${Math.max(1, (row.value / max) * 100)}%`}></span></span>
-        <span class="tabular-nums">{fmt(row.value)}</span>
-      </div>
-    ))}
-  </div>
-  <details class="mt-3 text-sm">
-    <summary class="cursor-pointer text-muted-foreground">Show the numbers</summary>
-    <table class="mt-2 w-full border-collapse text-left">
-      <thead><tr class="border-b"><th class="py-1 pr-4 font-medium">Item</th><th class="py-1 font-medium">Value{unit ? ` (${unit})` : ''}</th></tr></thead>
-      <tbody>
-        {rows.map((row) => (<tr class="border-b last:border-0"><td class="py-1 pr-4">{row.label}</td><td class="py-1 tabular-nums">{fmt(row.value)}</td></tr>))}
-      </tbody>
-    </table>
-  </details>
-  {source && <p class="mt-2 mb-0 text-xs text-muted-foreground">Source: {source}</p>}
-</figure>
+<Card size="sm" className="not-prose my-8">
+  <CardHeader>
+    <CardTitle className="text-sm font-semibold">{title}</CardTitle>
+  </CardHeader>
+  <CardContent>
+    <div role="img" aria-label={`Bar chart: ${title}`} class="grid gap-2">
+      {rows.map((row) => (
+        <div class="grid grid-cols-[minmax(6rem,10rem)_1fr_auto] items-center gap-3 text-sm">
+          <span>{row.label}</span>
+          <span class="block h-4 rounded-r bg-muted"><span class="block h-4 rounded-r bg-primary" style={`width:${Math.max(1, (row.value / max) * 100)}%`}></span></span>
+          <span class="tabular-nums">{fmt(row.value)}</span>
+        </div>
+      ))}
+    </div>
+    <details class="text-sm">
+      <summary class="cursor-pointer text-muted-foreground">Show the numbers</summary>
+      <table class="mt-2 w-full border-collapse text-left">
+        <thead><tr class="border-b"><th class="py-1 pr-4 font-medium">Item</th><th class="py-1 font-medium">Value{unit ? ` (${unit})` : ''}</th></tr></thead>
+        <tbody>
+          {rows.map((row) => (<tr class="border-b last:border-0"><td class="py-1 pr-4">{row.label}</td><td class="py-1 tabular-nums">{fmt(row.value)}</td></tr>))}
+        </tbody>
+      </table>
+    </details>
+    {source && <p class="m-0 text-xs text-muted-foreground">Source: {source}</p>}
+  </CardContent>
+</Card>

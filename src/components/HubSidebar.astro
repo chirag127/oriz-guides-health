@@ -1,4 +1,5 @@
 ---
+import { buttonVariants } from '@chirag127/oriz-shell/ui/button';
 import { getAllPosts } from '@/lib/posts';
 import { hubHref } from '@/lib/site';
 import { CATEGORIES, categoryPath, subcategoryPath } from '@/lib/taxonomy';
@@ -9,16 +10,18 @@ interface Props {
 const { toc = [] } = Astro.props;
 const posts = getAllPosts();
 const here = Astro.url.pathname;
+const openBtn = buttonVariants({ variant: 'outline', className: 'mb-4 lg:hidden' });
+const closeBtn = buttonVariants({ variant: 'outline', size: 'sm' });
 const countBy = (cat: string, sub?: string) =>
   posts.filter((p) => p.category === cat && (!sub || p.subcategory === sub)).length;
 ---
 
-<button type="button" id="hub-drawer-open" class="mb-4 inline-flex items-center gap-2 rounded-lg border bg-card px-4 py-2 text-sm font-medium lg:hidden" aria-controls="hub-side" aria-expanded="false">Topics and contents</button>
+<button type="button" id="hub-drawer-open" class={openBtn} aria-controls="hub-side" aria-expanded="false">Topics and contents</button>
 <div id="hub-backdrop" class="fixed inset-0 z-40 hidden bg-black/50 lg:hidden" aria-hidden="true"></div>
 <aside id="hub-side" aria-label="Health navigation" class="fixed inset-y-0 left-0 z-50 w-72 -translate-x-full overflow-y-auto border-r bg-background p-4 transition-transform lg:static lg:z-auto lg:w-64 lg:shrink-0 lg:translate-x-0 lg:self-start lg:rounded-xl lg:border lg:bg-card">
   <div class="mb-3 flex items-center justify-between lg:hidden">
     <span class="font-semibold">Menu</span>
-    <button type="button" id="hub-drawer-close" class="rounded-md border px-3 py-1 text-sm">Close</button>
+    <button type="button" id="hub-drawer-close" class={closeBtn}>Close</button>
   </div>
   {toc.length > 0 && (
     <nav aria-label="On this page" class="mb-5">

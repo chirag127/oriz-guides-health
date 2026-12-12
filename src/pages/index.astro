@@ -1,4 +1,5 @@
 ---
+import { Card, CardDescription, CardHeader, CardTitle } from '@chirag127/oriz-shell/ui/card';
 import Listing from '@/components/Listing.astro';
 import { getAllPosts } from '@/lib/posts';
 import { homeJsonLd } from '@/lib/seo';
@@ -24,9 +25,13 @@ const count = (slug: string) => posts.filter((p) => p.category === slug).length;
     <ul class="m-0 grid list-none gap-4 p-0 [grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))]">
       {CATEGORIES.map((c) => (
         <li>
-          <a href={hubHref(categoryPath(c.slug))} class="flex h-full flex-col rounded-lg border bg-card p-4 hover:bg-muted">
-            <span class="text-lg font-semibold">{c.title}</span>
-            <span class="text-sm text-muted-foreground">{count(c.slug)} guides</span>
+          <a href={hubHref(categoryPath(c.slug))} class="group block h-full rounded-xl no-underline outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+            <Card size="sm" className="h-full transition-colors group-hover:bg-muted">
+              <CardHeader>
+                <CardTitle className="text-lg font-semibold">{c.title}</CardTitle>
+                <CardDescription>{count(c.slug)} guides</CardDescription>
+              </CardHeader>
+            </Card>
           </a>
         </li>
       ))}

@@ -1,4 +1,6 @@
 ---
+import { Alert, AlertDescription, AlertTitle } from '@chirag127/oriz-shell/ui/alert';
+
 interface Props {
   type?: 'info' | 'tip' | 'warning';
   title?: string;
@@ -12,7 +14,7 @@ const STYLE = {
 const style = STYLE[type];
 ---
 
-<aside aria-label={title ?? style.label} class:list={['my-6 rounded-lg border p-4 [&>*:first-child]:mt-0 [&>*:last-child]:mb-0', style.box]}>
-  <p class="mt-0 mb-2 font-semibold">{title ?? style.label}</p>
-  <slot />
-</aside>
+<Alert role="note" aria-label={title ?? style.label} className={`not-prose my-6 p-4 ${style.box}`}>
+  <AlertTitle className="font-semibold">{title ?? style.label}</AlertTitle>
+  <AlertDescription className="text-inherit [&>*:first-child]:mt-0 [&>*:last-child]:mb-0"><slot /></AlertDescription>
+</Alert>

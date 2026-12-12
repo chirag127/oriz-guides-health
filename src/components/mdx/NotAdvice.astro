@@ -1,4 +1,5 @@
 ---
+import { Alert, AlertDescription, AlertTitle } from '@chirag127/oriz-shell/ui/alert';
 import { formatDate } from '@/lib/format';
 
 interface Props {
@@ -15,13 +16,15 @@ const TEXT = {
 };
 ---
 
-<aside aria-label="Not medical advice" class="not-prose my-6 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950 dark:border-amber-700 dark:bg-amber-950/40 dark:text-amber-100">
-  <p class="m-0 font-semibold">General information, not advice</p>
-  <p class="mt-1 mb-0">{TEXT[kind]}</p>
-  {(author || lastChecked) && (
-    <p class="mt-2 mb-0 text-xs opacity-90">
-      {author ? `Written by ${author}. ` : ''}
-      {lastChecked && <>Last checked: <time datetime={lastChecked}>{formatDate(lastChecked)}</time>.</>}
-    </p>
-  )}
-</aside>
+<Alert role="note" aria-label="Not medical advice" className="not-prose my-6 border-amber-300 bg-amber-50 p-4 text-amber-950 dark:border-amber-700 dark:bg-amber-950/40 dark:text-amber-100">
+  <AlertTitle className="font-semibold">General information, not advice</AlertTitle>
+  <AlertDescription className="text-inherit">
+    <p class="m-0">{TEXT[kind]}</p>
+    {(author || lastChecked) && (
+      <p class="mt-2 mb-0 text-xs opacity-90">
+        {author ? `Written by ${author}. ` : ''}
+        {lastChecked && <>Last checked: <time datetime={lastChecked}>{formatDate(lastChecked)}</time>.</>}
+      </p>
+    )}
+  </AlertDescription>
+</Alert>

@@ -1,3 +1,4 @@
+import { Card, CardContent } from '@chirag127/oriz-shell/ui/card';
 import { useEffect, useId, useRef, useState } from 'react';
 
 export interface MermaidProps {
@@ -35,14 +36,16 @@ export default function MermaidIsland({ chart }: MermaidProps) {
   }, [svg]);
 
   return (
-    <div className="not-prose my-8 overflow-x-auto rounded-lg border bg-card p-4">
-      {svg ? (
-        <div ref={svgRef} role="img" aria-label="Diagram" className="flex justify-center" />
-      ) : (
-        <pre className="m-0 whitespace-pre-wrap text-xs text-muted-foreground">
-          {failed ? `Diagram could not be drawn. Source:\n${chart}` : chart}
-        </pre>
-      )}
-    </div>
+    <Card size="sm" className="not-prose my-8 overflow-x-auto">
+      <CardContent>
+        {svg ? (
+          <div ref={svgRef} role="img" aria-label="Diagram" className="flex justify-center" />
+        ) : (
+          <pre className="m-0 whitespace-pre-wrap text-xs text-muted-foreground">
+            {failed ? `Diagram could not be drawn. Source:\n${chart}` : chart}
+          </pre>
+        )}
+      </CardContent>
+    </Card>
   );
 }
