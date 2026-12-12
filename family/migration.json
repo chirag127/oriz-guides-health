@@ -1,0 +1,328 @@
+{
+  "hub": "family",
+  "repo": "chirag127/oriz-blog-family",
+  "generated": "2026-12-11",
+  "scope": "Every old item whose topic belongs to the family hub. Sources scanned read-only: oriz-site/src/content/library (134), oriz-site/content/blog (476), personal-finance-encyclopedia/legacy.",
+  "url_note": "old_url_guess is a GUESS. Library URLs follow the oriz-site route /<domain>/<category>/<slug>/ with the NN- prefix removed; blog URLs follow blog.oriz.in/blog/<series>/<part>/. Not checked against a live index. Legacy copies were not published, so their URL is null.",
+  "not_family": [
+    "navigating-physical-relationships/part-12-grooming-and-style: claimed by the style hub.",
+    "guide-to-solo-intimacy (10): health hub (sexual health).",
+    "education-financing/02-kids-education-corpus-planning: banking hub (education-financing set), linked from the family pillar."
+  ],
+  "counts": {
+    "total": 44,
+    "migrated": 1,
+    "merged": 43,
+    "pending": 0
+  },
+  "items": [
+    {
+      "old_path": "oriz-site/src/content/library/home-family/family-money/family-dependants/01-pocket-money-teaching-money-habits.md",
+      "old_url_guess": "https://oriz.in/home-family/family-money/pocket-money-teaching-money-habits/",
+      "new_slug": "pocket-money-system-kids-india",
+      "status": "migrated",
+      "note": "Rewritten as a supporting post; clubbing remapped to s.99(1)(c) and Schedule III serial 17 of the Income-tax Act 2025."
+    },
+    {
+      "old_path": "oriz-site/src/content/library/home-family/family-money/family-dependants/02-supporting-parents-financially-boundaries.md",
+      "old_url_guess": "https://oriz.in/home-family/family-money/supporting-parents-financially-boundaries/",
+      "new_slug": "family-money-paperwork-india",
+      "status": "merged",
+      "note": "Pillar Part 6; IRDAI 2024 and 2025 senior rules and SCSS added."
+    },
+    {
+      "old_path": "oriz-site/src/content/library/home-family/inheritance/inheritance-and-succession/01-stridhan-inheritance-womens-property-rights.md",
+      "old_url_guess": "https://oriz.in/home-family/inheritance/stridhan-inheritance-womens-property-rights/",
+      "new_slug": "family-money-paperwork-india",
+      "status": "merged",
+      "note": "Pillar Part 4; gift rules remapped to s.92(2)(m) and s.92(3); CrPC 125 updated to BNSS s.144."
+    },
+    {
+      "old_path": "oriz-site/src/content/library/home-family/inheritance/inheritance-and-succession/02-nri-demise-nomination-poa-power-of-attorney.md",
+      "old_url_guess": "https://oriz.in/home-family/inheritance/nri-demise-nomination-poa-power-of-attorney/",
+      "new_slug": "family-money-paperwork-india",
+      "status": "merged",
+      "note": "Pillar Part 8 and nomination-rules-india-2026; probate rule updated (s.213 ISA omitted from 21 Dec 2025)."
+    },
+    {
+      "old_path": "oriz-site/src/content/library/home-family/marriage-money/marriage-and-money/01-marriage-money-conversations-before.md",
+      "old_url_guess": "https://oriz.in/home-family/marriage-money/marriage-money-conversations-before/",
+      "new_slug": "family-money-paperwork-india",
+      "status": "merged",
+      "note": "Pillar Part 2 (eight-item agenda); \"Section 144 BNS\" corrected to BNSS s.144."
+    },
+    {
+      "old_path": "oriz-site/src/content/library/home-family/marriage-money/marriage-and-money/02-joint-accounts-or-not-india.md",
+      "old_url_guess": "https://oriz.in/home-family/marriage-money/joint-accounts-or-not-india/",
+      "new_slug": "family-money-paperwork-india",
+      "status": "merged",
+      "note": "Pillar Part 1 and nomination-rules-india-2026; 80TTA remapped to s.153, s.64 to s.99, four-nominee rule added."
+    },
+    {
+      "old_path": "oriz-site/src/content/library/home-family/marriage-money/marriage-and-money/03-spousal-contribution-salary-gap-plan.md",
+      "old_url_guess": "https://oriz.in/home-family/marriage-money/spousal-contribution-salary-gap-plan/",
+      "new_slug": "family-money-paperwork-india",
+      "status": "merged",
+      "note": "Pillar Part 2 (proportional split, career-break rule)."
+    },
+    {
+      "old_path": "oriz-site/src/content/library/home-family/marriage-money/marriage-and-money/04-money-in-marriage-prenup-joint-accounts.md",
+      "old_url_guess": "https://oriz.in/home-family/marriage-money/money-in-marriage-prenup-joint-accounts/",
+      "new_slug": "family-money-paperwork-india",
+      "status": "merged",
+      "note": "Pillar Part 2 (prenups, Goa community property, end of marriage)."
+    },
+    {
+      "old_path": "oriz-site/src/content/library/home-family/women-money/women-and-money/01-financial-independence-women-own-account-infrastructure.md",
+      "old_url_guess": "https://oriz.in/home-family/women-money/financial-independence-women-own-account-infrastructure/",
+      "new_slug": "family-money-paperwork-india",
+      "status": "merged",
+      "note": "Pillar Part 1 (own-account infrastructure) and Part 8 (nominations)."
+    },
+    {
+      "old_path": "oriz-site/src/content/library/home-family/women-money/women-and-money/02-single-woman-financial-playbook.md",
+      "old_url_guess": "https://oriz.in/home-family/women-money/single-woman-financial-playbook/",
+      "new_slug": "family-money-paperwork-india",
+      "status": "merged",
+      "note": "Pillar Part 9 (single and solo households)."
+    },
+    {
+      "old_path": "personal-finance-encyclopedia/legacy/rupee-realism/articles/pocket-money-teaching-money-habits.md",
+      "old_url_guess": null,
+      "new_slug": "pocket-money-system-kids-india",
+      "status": "merged",
+      "note": "Duplicate of the oriz-site library article above (Rupee Realism copy); merged into the same new post."
+    },
+    {
+      "old_path": "personal-finance-encyclopedia/legacy/rupee-realism/articles/supporting-parents-financially-boundaries.md",
+      "old_url_guess": null,
+      "new_slug": "family-money-paperwork-india",
+      "status": "merged",
+      "note": "Duplicate of the oriz-site library article above (Rupee Realism copy); merged into the same new post."
+    },
+    {
+      "old_path": "personal-finance-encyclopedia/legacy/rupee-realism/articles/stridhan-inheritance-womens-property-rights.md",
+      "old_url_guess": null,
+      "new_slug": "family-money-paperwork-india",
+      "status": "merged",
+      "note": "Duplicate of the oriz-site library article above (Rupee Realism copy); merged into the same new post."
+    },
+    {
+      "old_path": "personal-finance-encyclopedia/legacy/rupee-realism/articles/nri-demise-nomination-poa-power-of-attorney.md",
+      "old_url_guess": null,
+      "new_slug": "family-money-paperwork-india",
+      "status": "merged",
+      "note": "Duplicate of the oriz-site library article above (Rupee Realism copy); merged into the same new post."
+    },
+    {
+      "old_path": "personal-finance-encyclopedia/legacy/rupee-realism/articles/marriage-money-conversations-before.md",
+      "old_url_guess": null,
+      "new_slug": "family-money-paperwork-india",
+      "status": "merged",
+      "note": "Duplicate of the oriz-site library article above (Rupee Realism copy); merged into the same new post."
+    },
+    {
+      "old_path": "personal-finance-encyclopedia/legacy/rupee-realism/articles/joint-accounts-or-not-india.md",
+      "old_url_guess": null,
+      "new_slug": "family-money-paperwork-india",
+      "status": "merged",
+      "note": "Duplicate of the oriz-site library article above (Rupee Realism copy); merged into the same new post."
+    },
+    {
+      "old_path": "personal-finance-encyclopedia/legacy/rupee-realism/articles/spousal-contribution-salary-gap-plan.md",
+      "old_url_guess": null,
+      "new_slug": "family-money-paperwork-india",
+      "status": "merged",
+      "note": "Duplicate of the oriz-site library article above (Rupee Realism copy); merged into the same new post."
+    },
+    {
+      "old_path": "personal-finance-encyclopedia/legacy/rupee-realism/articles/money-in-marriage-prenup-joint-accounts.md",
+      "old_url_guess": null,
+      "new_slug": "family-money-paperwork-india",
+      "status": "merged",
+      "note": "Duplicate of the oriz-site library article above (Rupee Realism copy); merged into the same new post."
+    },
+    {
+      "old_path": "personal-finance-encyclopedia/legacy/rupee-realism/articles/financial-independence-women-own-account-infrastructure.md",
+      "old_url_guess": null,
+      "new_slug": "family-money-paperwork-india",
+      "status": "merged",
+      "note": "Duplicate of the oriz-site library article above (Rupee Realism copy); merged into the same new post."
+    },
+    {
+      "old_path": "personal-finance-encyclopedia/legacy/rupee-realism/articles/single-woman-financial-playbook.md",
+      "old_url_guess": null,
+      "new_slug": "family-money-paperwork-india",
+      "status": "merged",
+      "note": "Duplicate of the oriz-site library article above (Rupee Realism copy); merged into the same new post."
+    },
+    {
+      "old_path": "oriz-site/content/blog/making-friends-in-your-20s/part-1-truth-about-friendship.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/making-friends-in-your-20s/part-1-truth-about-friendship/",
+      "new_slug": "building-adult-friendships-boundaries-india",
+      "status": "merged",
+      "note": "Rewritten without personal details (city, employer, orientation of the original reader); WHO 2025 data added."
+    },
+    {
+      "old_path": "oriz-site/content/blog/making-friends-in-your-20s/part-2-starting-conversations.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/making-friends-in-your-20s/part-2-starting-conversations/",
+      "new_slug": "building-adult-friendships-boundaries-india",
+      "status": "merged",
+      "note": "Rewritten without personal details (city, employer, orientation of the original reader); WHO 2025 data added."
+    },
+    {
+      "old_path": "oriz-site/content/blog/making-friends-in-your-20s/part-3-psychology-of-likability.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/making-friends-in-your-20s/part-3-psychology-of-likability/",
+      "new_slug": "building-adult-friendships-boundaries-india",
+      "status": "merged",
+      "note": "Rewritten without personal details (city, employer, orientation of the original reader); WHO 2025 data added."
+    },
+    {
+      "old_path": "oriz-site/content/blog/making-friends-in-your-20s/part-4-making-friends-at-work.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/making-friends-in-your-20s/part-4-making-friends-at-work/",
+      "new_slug": "building-adult-friendships-boundaries-india",
+      "status": "merged",
+      "note": "Rewritten without personal details (city, employer, orientation of the original reader); WHO 2025 data added."
+    },
+    {
+      "old_path": "oriz-site/content/blog/making-friends-in-your-20s/part-5-friendship-attraction-bisexuality.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/making-friends-in-your-20s/part-5-friendship-attraction-bisexuality/",
+      "new_slug": "building-adult-friendships-boundaries-india",
+      "status": "merged",
+      "note": "Rewritten without personal details (city, employer, orientation of the original reader); WHO 2025 data added."
+    },
+    {
+      "old_path": "oriz-site/content/blog/making-friends-in-your-20s/part-6-socially-attractive.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/making-friends-in-your-20s/part-6-socially-attractive/",
+      "new_slug": "building-adult-friendships-boundaries-india",
+      "status": "merged",
+      "note": "Rewritten without personal details (city, employer, orientation of the original reader); WHO 2025 data added."
+    },
+    {
+      "old_path": "oriz-site/content/blog/making-friends-in-your-20s/part-7-build-social-circle-bhubaneswar.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/making-friends-in-your-20s/part-7-build-social-circle-bhubaneswar/",
+      "new_slug": "building-adult-friendships-boundaries-india",
+      "status": "merged",
+      "note": "Rewritten without personal details (city, employer, orientation of the original reader); WHO 2025 data added."
+    },
+    {
+      "old_path": "oriz-site/content/blog/making-friends-in-your-20s/part-8-influence-without-manipulation.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/making-friends-in-your-20s/part-8-influence-without-manipulation/",
+      "new_slug": "building-adult-friendships-boundaries-india",
+      "status": "merged",
+      "note": "Rewritten without personal details (city, employer, orientation of the original reader); WHO 2025 data added."
+    },
+    {
+      "old_path": "oriz-site/content/blog/making-friends-in-your-20s/part-9-how-to-enjoy-your-20s.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/making-friends-in-your-20s/part-9-how-to-enjoy-your-20s/",
+      "new_slug": "building-adult-friendships-boundaries-india",
+      "status": "merged",
+      "note": "Rewritten without personal details (city, employer, orientation of the original reader); WHO 2025 data added."
+    },
+    {
+      "old_path": "oriz-site/content/blog/making-friends-in-your-20s/part-10-long-term-formula.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/making-friends-in-your-20s/part-10-long-term-formula/",
+      "new_slug": "building-adult-friendships-boundaries-india",
+      "status": "merged",
+      "note": "Rewritten without personal details (city, employer, orientation of the original reader); WHO 2025 data added."
+    },
+    {
+      "old_path": "oriz-site/content/blog/navigating-physical-relationships/part-1-reality-of-hookup-culture.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/navigating-physical-relationships/part-1-reality-of-hookup-culture/",
+      "new_slug": "dating-matrimonial-safety-india",
+      "status": "merged",
+      "note": "Rewritten as general safety guidance, not personal advice. Intentions and app landscape folded into dating-matrimonial-safety-india."
+    },
+    {
+      "old_path": "oriz-site/content/blog/navigating-physical-relationships/part-2-consent-is-sexy.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/navigating-physical-relationships/part-2-consent-is-sexy/",
+      "new_slug": "dating-matrimonial-safety-india",
+      "status": "merged",
+      "note": "Rewritten as general safety guidance, not personal advice. Consent section of dating-matrimonial-safety-india."
+    },
+    {
+      "old_path": "oriz-site/content/blog/navigating-physical-relationships/part-3-safe-sex-101.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/navigating-physical-relationships/part-3-safe-sex-101/",
+      "new_slug": "relationships-marriage-guide-india",
+      "status": "merged",
+      "note": "Rewritten as Part 3 (sexual health as a couple): barriers, testing, PrEP and PEP, NACO ICTCs; personal details dropped. sensitive: true. The health hub may still add a clinical post."
+    },
+    {
+      "old_path": "oriz-site/content/blog/navigating-physical-relationships/part-4-navigating-dating-apps.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/navigating-physical-relationships/part-4-navigating-dating-apps/",
+      "new_slug": "dating-matrimonial-safety-india",
+      "status": "merged",
+      "note": "Rewritten as general safety guidance, not personal advice. App safety and the coffee rule in dating-matrimonial-safety-india."
+    },
+    {
+      "old_path": "oriz-site/content/blog/navigating-physical-relationships/part-5-emotional-side-intimacy.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/navigating-physical-relationships/part-5-emotional-side-intimacy/",
+      "new_slug": "dating-matrimonial-safety-india",
+      "status": "merged",
+      "note": "Rewritten as general safety guidance, not personal advice. Aligning intentions section of dating-matrimonial-safety-india."
+    },
+    {
+      "old_path": "oriz-site/content/blog/navigating-physical-relationships/part-6-exploring-bisexuality.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/navigating-physical-relationships/part-6-exploring-bisexuality/",
+      "new_slug": "queer-relationships-rights-india",
+      "status": "merged",
+      "note": "Rewritten with Navtej (2018), Supriyo (2023) and the DFS 28 Aug 2024 advisory; personal details dropped. sensitive: true."
+    },
+    {
+      "old_path": "oriz-site/content/blog/navigating-physical-relationships/part-7-communicate-what-you-want.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/navigating-physical-relationships/part-7-communicate-what-you-want/",
+      "new_slug": "dating-matrimonial-safety-india",
+      "status": "merged",
+      "note": "Rewritten as general safety guidance, not personal advice. Communication and boundaries in dating-matrimonial-safety-india."
+    },
+    {
+      "old_path": "oriz-site/content/blog/navigating-physical-relationships/part-8-handling-rejection.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/navigating-physical-relationships/part-8-handling-rejection/",
+      "new_slug": "dating-matrimonial-safety-india",
+      "status": "merged",
+      "note": "Rewritten as general safety guidance, not personal advice. Rejection and boundaries section of dating-matrimonial-safety-india."
+    },
+    {
+      "old_path": "oriz-site/content/blog/navigating-physical-relationships/part-9-casual-fun-vs-using.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/navigating-physical-relationships/part-9-casual-fun-vs-using/",
+      "new_slug": "dating-matrimonial-safety-india",
+      "status": "merged",
+      "note": "Rewritten as general safety guidance, not personal advice. Intentions and manipulation points in dating-matrimonial-safety-india and building-adult-friendships-boundaries-india."
+    },
+    {
+      "old_path": "oriz-site/content/blog/navigating-physical-relationships/part-10-healthy-enjoyable-relationships.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/navigating-physical-relationships/part-10-healthy-enjoyable-relationships/",
+      "new_slug": "relationships-marriage-guide-india",
+      "status": "merged",
+      "note": "Summary post merged into the relationships pillar (consent, honesty, safety, collaboration)."
+    },
+    {
+      "old_path": "oriz-site/content/blog/navigating-physical-relationships/part-11-reality-of-dating.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/navigating-physical-relationships/part-11-reality-of-dating/",
+      "new_slug": "dating-confidence-self-worth-india",
+      "status": "merged",
+      "note": "Merged: halo effect, app trap, fatalism; personal details dropped."
+    },
+    {
+      "old_path": "oriz-site/content/blog/navigating-physical-relationships/part-13-building-confidence.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/navigating-physical-relationships/part-13-building-confidence/",
+      "new_slug": "dating-confidence-self-worth-india",
+      "status": "merged",
+      "note": "Merged: competence-first confidence and social skills."
+    },
+    {
+      "old_path": "oriz-site/content/blog/navigating-physical-relationships/part-14-overcoming-financial-barrier.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/navigating-physical-relationships/part-14-overcoming-financial-barrier/",
+      "new_slug": "dating-on-a-budget-india",
+      "status": "merged",
+      "note": "Rewritten as its own post: stability vs wealth, no debt for dates, bill splitting, club-bill scam."
+    },
+    {
+      "old_path": "oriz-site/content/blog/navigating-physical-relationships/part-15-irresistible-personality.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/navigating-physical-relationships/part-15-irresistible-personality/",
+      "new_slug": "dating-confidence-self-worth-india",
+      "status": "merged",
+      "note": "Merged: listening, emotional regulation, honesty, humour."
+    }
+  ]
+}

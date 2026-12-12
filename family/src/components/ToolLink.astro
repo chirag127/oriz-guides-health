@@ -1,0 +1,18 @@
+---
+import { TOOL_APPS, toolUrl } from '~/lib/site';
+
+interface Props {
+  app: string;
+  tool: string;
+  label: string;
+}
+const { app, tool, label } = Astro.props;
+const appName = TOOL_APPS[app]?.name ?? 'Oriz tools';
+---
+<a href={toolUrl(app, tool)} data-tool-link={`${app}/${tool}`} class="not-prose my-6 flex items-center justify-between gap-3 rounded-lg border bg-card px-4 py-3 text-card-foreground no-underline transition-colors hover:bg-muted">
+  <span class="flex flex-col">
+    <span class="text-xs font-medium text-muted-foreground">Free tool: {appName}</span>
+    <span class="font-medium">{label}</span>
+  </span>
+  <svg class="size-5 shrink-0 text-muted-foreground" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+</a>

@@ -1,0 +1,59 @@
+---
+import { Button } from '@chirag127/oriz-shell/ui/button';
+import { allPosts, categoryCounts } from '~/lib/posts';
+import { BASE_PATH, listingRoute, route } from '~/lib/site';
+import { CATEGORIES } from '~/lib/taxonomy';
+
+interface Props {
+  category?: string;
+}
+const { category = '' } = Astro.props;
+const counts = categoryCounts(await allPosts());
+const href = (inner: string) => `${BASE_PATH}${inner}`;
+const here = Astro.url.pathname;
+---
+<Button type="button" variant="outline" id="hub-drawer-open" className="mb-4 self-start lg:hidden" aria-controls="hub-side" aria-expanded="false">Topics</Button>
+<div id="hub-backdrop" class="fixed inset-0 z-40 hidden bg-black/50 lg:hidden" aria-hidden="true"></div>
+<aside id="hub-side" aria-label="Family hub navigation" class="fixed inset-y-0 left-0 z-50 w-72 -translate-x-full overflow-y-auto border-r bg-background p-4 transition-transform lg:static lg:z-auto lg:w-72 lg:shrink-0 lg:translate-x-0 lg:self-start lg:rounded-xl lg:border lg:bg-card">
+  <div class="mb-3 flex items-center justify-between lg:hidden">
+    <span class="font-semibold">Menu</span>
+    <Button type="button" variant="outline" size="sm" id="hub-drawer-close">Close</Button>
+  </div>
+  <nav aria-label="Family topics">
+    <p class="mb-2 px-2 text-sm font-semibold text-muted-foreground"><a href={href(route())} class="hover:underline">Family hub home</a></p>
+    {CATEGORIES.map((c) => {
+      const open = c.slug === category;
+      return (
+        <details class="group mb-1" open={open}>
+          <summary class="cursor-pointer rounded-md px-2 py-1.5 text-sm font-medium hover:bg-muted">{c.title}</summary>
+          <ul class="mb-2 ml-2 grid gap-0.5 border-l pl-2">
+            <li><a href={href(listingRoute(c.slug))} aria-current={here === href(listingRoute(c.slug)) ? 'page' : undefined} class:list={['block rounded-md px-2 py-1 text-sm hover:bg-muted', here === href(listingRoute(c.slug)) && 'bg-primary text-primary-foreground hover:bg-primary']}>All in {c.title.toLowerCase()}</a></li>
+            {c.subcategories.map((s) => {
+              const count = counts.get(`${c.slug}/${s.slug}`) ?? 0;
+              const link = href(listingRoute(c.slug, s.slug));
+              return (
+                <li>
+                  <a href={link} aria-current={here === link ? 'page' : undefined} class:list={['flex items-center justify-between gap-2 rounded-md px-2 py-1 text-sm hover:bg-muted', here === link && 'bg-primary text-primary-foreground hover:bg-primary']}>
+                    <span>{s.title}</span>
+                    {count > 0 && <span class="text-xs opacity-70">{count}</span>}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </details>
+      );
+    })}
+    <p class="mt-3 px-2 text-sm"><a href="https://oriz.in/blog/" class="text-muted-foreground hover:underline">All oriz.in blogs</a></p>
+  </nav>
+</aside>
+<script is:inline>
+  (function () {
+    var side = document.getElementById('hub-side'), bd = document.getElementById('hub-backdrop'), o = document.getElementById('hub-drawer-open'), c = document.getElementById('hub-drawer-close')
+    if (!side || !o) return
+    function set(v) { side.classList.toggle('-translate-x-full', !v); bd.classList.toggle('hidden', !v); o.setAttribute('aria-expanded', String(v)) }
+    o.addEventListener('click', function () { set(true) })
+    c.addEventListener('click', function () { set(false) })
+    bd.addEventListener('click', function () { set(false) })
+  })()
+</script>

@@ -1,0 +1,40 @@
+---
+import { type ChartSpec, formatIndian } from '~/lib/chart-spec';
+import { ChartDrawing } from './ChartDrawing.tsx';
+
+interface Props {
+  spec: ChartSpec;
+}
+const { spec } = Astro.props;
+---
+<figure class="not-prose my-8 rounded-lg border bg-card p-4 text-card-foreground">
+  <figcaption class="mb-3 text-sm font-semibold">{spec.title}</figcaption>
+  <div class="h-64 w-full" data-chart={spec.type}>
+    <ChartDrawing client:visible spec={spec} />
+  </div>
+  <details class="mt-3 text-sm">
+    <summary class="cursor-pointer text-muted-foreground">Show the numbers</summary>
+    <div class="mt-2 overflow-x-auto">
+      <table class="w-full border-collapse text-left">
+        <thead>
+          <tr>
+            <th class="border-b py-1 pr-3">{spec.xKey}</th>
+            {spec.series.map((s) => <th class="border-b py-1 pr-3">{s.label}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {spec.data.map((row) => (
+            <tr>
+              <td class="border-b py-1 pr-3">{row[spec.xKey]}</td>
+              {spec.series.map((s) => {
+                const value = row[s.key];
+                return <td class="border-b py-1 pr-3 tabular-nums">{typeof value === 'number' ? formatIndian(value) : value}</td>;
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {spec.unit && <p class="mt-1 text-xs text-muted-foreground">Unit: {spec.unit}</p>}
+    </div>
+  </details>
+</figure>

@@ -1,0 +1,20 @@
+---
+import { Button } from '@chirag127/oriz-shell/ui/button';
+import { GLOSSARY } from '~/lib/glossary';
+
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+const entry = GLOSSARY.find((item) => item.id === id);
+const popoverId = `gloss-${id}`;
+---
+{entry ? (
+  <>
+    <Button type="button" variant="link" popoverTarget={popoverId} title={entry.definition} className="inline h-auto cursor-help whitespace-normal p-0 align-baseline font-[inherit] text-[length:inherit] text-inherit underline decoration-dotted underline-offset-4 hover:decoration-solid"><slot /></Button>
+    <span id={popoverId} popover="auto" role="tooltip" class="m-auto max-w-sm rounded-lg border bg-popover p-4 text-sm text-popover-foreground shadow-lg">
+      <strong class="block">{entry.terms[0]}</strong>
+      <span class="mt-1 block">{entry.definition}</span>
+    </span>
+  </>
+) : <slot />}

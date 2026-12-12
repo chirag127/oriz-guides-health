@@ -1,0 +1,10 @@
+@import '@chirag127/oriz-design/globals.css';
+@plugin '@tailwindcss/typography';
+@source '../../node_modules/@chirag127/oriz-shell/src';
+
+/* Same reading size as oriz-finance: 18px base, clean sans. */
+html { font-size: 18px; }
+body { line-height: 1.6; }
+code, kbd, samp, pre { font-family: var(--font-mono); }
+
+.prose :where(h2, h3, h4) { scroll-margin-top: 1rem; }

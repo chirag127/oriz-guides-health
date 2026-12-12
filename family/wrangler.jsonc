@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "oriz-blog-family",
+  "compatibility_date": "2026-12-10",
+  "assets": {
+    "directory": "./out",
+    "base_path": "/blog/family",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  // Preview on workers.dev only. Finalize attaches the oriz.in/blog/family/* routes.
+  "workers_dev": true
+}

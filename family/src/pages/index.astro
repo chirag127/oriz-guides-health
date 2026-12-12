@@ -1,0 +1,87 @@
+---
+import { Card, CardDescription, CardHeader, CardTitle } from '@chirag127/oriz-shell/ui/card';
+import { Input } from '@chirag127/oriz-shell/ui/input';
+import { Label } from '@chirag127/oriz-shell/ui/label';
+import PostCard from '~/components/PostCard.astro';
+import HubLayout from '~/layouts/HubLayout.astro';
+import { allPosts, categoryCounts, newestPosts } from '~/lib/posts';
+import { crumbsLd, hubWebSiteLd } from '~/lib/seo';
+import { BASE_PATH, HUB, absoluteUrl, listingRoute } from '~/lib/site';
+import { CATEGORIES } from '~/lib/taxonomy';
+
+const posts = await allPosts();
+const counts = categoryCounts(posts);
+const pillars = posts.filter((p) => p.type === 'pillar');
+const newest = newestPosts(posts, 6);
+const jsonLd = [
+  hubWebSiteLd(),
+  crumbsLd([
+    { name: 'Blog', url: 'https://oriz.in/blog/' },
+    { name: HUB.title, url: absoluteUrl() },
+  ]),
+];
+const grid = '[grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr))]';
+---
+<HubLayout title={HUB.name} description={HUB.tagline} jsonLd={jsonLd}>
+  <p class="text-sm font-medium text-muted-foreground">oriz.in blog</p>
+  <h1 class="mt-1 text-3xl font-bold tracking-tight sm:text-4xl">{HUB.title}</h1>
+  <p class="mt-3 text-lg text-muted-foreground">{HUB.tagline}</p>
+  <div class="mt-6">
+    <Label htmlFor="guide-filter" className="sr-only">Filter guides</Label>
+    <Input id="guide-filter" type="search" placeholder="Filter guides, for example nominee or passport" className="h-11" />
+  </div>
+
+  {pillars.length > 0 && (
+    <section aria-labelledby="pillars" class="mt-8">
+      <h2 id="pillars" class="text-xl font-semibold">Complete guides</h2>
+      <ul class={`guide-list mt-3 grid gap-4 ${grid}`}>
+        {pillars.map((post) => <PostCard post={post} />)}
+      </ul>
+    </section>
+  )}
+
+  <section aria-labelledby="topics" class="mt-10">
+    <h2 id="topics" class="text-xl font-semibold">Topics</h2>
+    <ul class={`mt-3 grid gap-4 ${grid}`}>
+      {CATEGORIES.map((category) => {
+        const count = counts.get(category.slug) ?? 0;
+        return (
+          <li>
+            <a href={`${BASE_PATH}${listingRoute(category.slug)}`} class="block h-full rounded-xl focus-visible:outline-2 focus-visible:outline-ring">
+              <Card className="h-full transition-colors hover:bg-muted">
+                <CardHeader>
+                  <CardTitle><h3 class="text-lg font-semibold">{category.title}</h3></CardTitle>
+                  <CardDescription>{category.description}</CardDescription>
+                  <p class="mt-1 text-xs text-muted-foreground">{count === 0 ? 'Guides coming soon' : `${count} guide${count === 1 ? '' : 's'}`}</p>
+                </CardHeader>
+              </Card>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+
+  <section aria-labelledby="newest" class="mt-10">
+    <h2 id="newest" class="text-xl font-semibold">Newest guides</h2>
+    <ul class={`guide-list mt-3 grid gap-4 ${grid}`}>
+      {newest.map((post) => <PostCard post={post} />)}
+    </ul>
+  </section>
+  <p id="guide-empty" hidden class="mt-6 text-muted-foreground">No guides match.</p>
+</HubLayout>
+<script is:inline>
+  (function () {
+    var input = document.getElementById('guide-filter'), empty = document.getElementById('guide-empty')
+    if (!input) return
+    input.addEventListener('input', function () {
+      var q = input.value.trim().toLowerCase(), shown = 0
+      document.querySelectorAll('.guide-list > li').forEach(function (li) {
+        var hit = !q || (li.getAttribute('data-q') || '').indexOf(q) !== -1
+        li.hidden = !hit
+        if (hit) shown++
+      })
+      if (empty) empty.hidden = shown > 0
+    })
+  })()
+</script>

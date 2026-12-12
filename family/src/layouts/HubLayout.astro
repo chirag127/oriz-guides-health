@@ -1,0 +1,59 @@
+---
+import '~/styles/global.css';
+import Base from '@chirag127/oriz-shell/BaseLayout.astro';
+import Footer from '@chirag127/oriz-shell/Footer.astro';
+import Header from '@chirag127/oriz-shell/Header.astro';
+import HubSidebar from '~/components/HubSidebar.astro';
+import type { JsonLd } from '~/lib/seo';
+import { BASE_PATH, HUB, ORIGIN, listingRoute, route } from '~/lib/site';
+import { CATEGORIES } from '~/lib/taxonomy';
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+  jsonLd?: JsonLd[];
+  /** Category slug of the current page, to open its group in the sidebar. */
+  category?: string;
+}
+const { title, description, noindex = false, jsonLd = [], category } = Astro.props;
+const home = `${BASE_PATH}${route()}`;
+const pageTitle = title === HUB.name ? title : `${title} | ${HUB.name}`;
+const nav = [
+  { label: 'Home', href: home },
+  { label: 'All blogs', href: 'https://oriz.in/blog/' },
+];
+const topics = CATEGORIES.map((c) => ({ label: c.title, href: `${BASE_PATH}${listingRoute(c.slug)}` }));
+const half = Math.ceil(topics.length / 2);
+const more = [
+  { label: 'All blogs', href: 'https://oriz.in/blog/' },
+  { label: 'Free tools', href: 'https://oriz.in/tools/' },
+  { label: 'Source code (MIT)', href: 'https://github.com/chirag127/oriz-blog-family' },
+];
+---
+<Base title={pageTitle} description={description} siteName={HUB.name} siteUrl={ORIGIN} jsonLd={jsonLd} noindex={noindex}>
+  <Fragment slot="head">
+    <link rel="icon" href={`${BASE_PATH}/favicon.svg`} type="image/svg+xml" />
+    <meta property="og:image" content={`${ORIGIN}${BASE_PATH}/og-default.png`} />
+    <meta property="og:locale" content={HUB.locale} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </Fragment>
+  <Header slot="header" name="Oriz Family" homeHref={home} badge="FAM" section="Family" nav={nav} />
+  <div class="flex w-full flex-col lg:flex-row lg:gap-8">
+    <HubSidebar category={category} />
+    <div class="min-w-0 flex-1">
+      <slot />
+    </div>
+  </div>
+  <Footer
+    slot="footer"
+    name="Oriz Family"
+    blurb={HUB.tagline}
+    sectionTitle="Topics"
+    links={topics.slice(0, half)}
+    toolsTitle="More topics"
+    tools={topics.slice(half)}
+    more={more}
+    credit="General information, not legal, tax, medical or financial advice."
+  />
+</Base>

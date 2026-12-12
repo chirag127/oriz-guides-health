@@ -1,0 +1,31 @@
+---
+import { Badge } from '@chirag127/oriz-shell/ui/badge';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@chirag127/oriz-shell/ui/card';
+import type { Post } from '~/lib/posts';
+import { BASE_PATH, postRoute } from '~/lib/site';
+import { findSubcategory } from '~/lib/taxonomy';
+
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+const sub = findSubcategory(post.category, post.subcategory);
+const q = `${post.title} ${post.description} ${sub?.title ?? ''} ${post.tags.join(' ')}`.toLowerCase();
+---
+<li data-q={q}>
+  <a href={`${BASE_PATH}${postRoute(post.slug)}`} class="block h-full rounded-xl focus-visible:outline-2 focus-visible:outline-ring">
+    <Card className="h-full transition-colors hover:bg-muted">
+      <CardHeader>
+        <div class="flex flex-wrap items-center gap-2">
+          <Badge variant={post.type === 'pillar' ? 'default' : 'secondary'}>{post.type === 'pillar' ? 'Complete guide' : 'Guide'}</Badge>
+          {sub && <span class="text-sm text-muted-foreground">{sub.title}</span>}
+        </div>
+        <CardTitle><h3 class="mt-1 text-lg font-semibold leading-snug">{post.title}</h3></CardTitle>
+        <CardDescription>{post.description}</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <p class="text-xs text-muted-foreground">Updated <time datetime={post.updated}>{post.updated}</time></p>
+      </CardContent>
+    </Card>
+  </a>
+</li>

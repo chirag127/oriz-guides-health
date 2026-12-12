@@ -1,0 +1,208 @@
+---
+import { badgeVariants } from '@chirag127/oriz-shell/ui/badge';
+import { buttonVariants } from '@chirag127/oriz-shell/ui/button';
+import { render } from 'astro:content';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import Callout from '~/components/Callout.astro';
+import Chart from '~/components/Chart.astro';
+import Crumbs from '~/components/Crumbs.astro';
+import GlossaryTerm from '~/components/GlossaryTerm.astro';
+import Mermaid from '~/components/Mermaid.astro';
+import PostCard from '~/components/PostCard.astro';
+import Table from '~/components/Table.astro';
+import ToolLink from '~/components/ToolLink.astro';
+import HubLayout from '~/layouts/HubLayout.astro';
+import { extractFaqsFromMdx } from '~/lib/faq';
+import { allPosts, postsIn, relatedFor } from '~/lib/posts';
+import { type RouteProps, staticPaths } from '~/lib/routes';
+import { type JsonLd, crumbsLd, faqsLd, postArticleLd } from '~/lib/seo';
+import { BASE_PATH, HUB, absoluteUrl, listingRoute, route } from '~/lib/site';
+import { findCategory, findSubcategory } from '~/lib/taxonomy';
+
+export const getStaticPaths = staticPaths;
+
+const props = Astro.props as RouteProps;
+const posts = await allPosts();
+const home = `${BASE_PATH}${route()}`;
+const base = (inner: string) => `${BASE_PATH}${inner}`;
+
+function sourceHost(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return url;
+  }
+}
+
+let title = '';
+let description = '';
+let category: string | undefined;
+let noindex = false;
+let jsonLd: JsonLd[] = [];
+// Post view
+let post = props.kind === 'post' ? posts.find((p) => p.slug === props.slug) : undefined;
+let Content: Awaited<ReturnType<typeof render>>['Content'] | undefined;
+let headings: { depth: number; slug: string; text: string }[] = [];
+let related: typeof posts = [];
+// Listing view
+let listing: { cat: NonNullable<ReturnType<typeof findCategory>>; sub?: ReturnType<typeof findSubcategory>; items: typeof posts } | undefined;
+let crumbs: { title: string; href?: string }[] = [];
+
+if (props.kind === 'post' && post) {
+  const cat = findCategory(post.category);
+  const sub = findSubcategory(post.category, post.subcategory);
+  const rendered = await render(post.entry);
+  Content = rendered.Content;
+  headings = rendered.headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+  related = relatedFor(posts, post, 4);
+  title = post.title;
+  description = post.description;
+  category = post.category;
+  const raw = (() => {
+    try {
+      return readFileSync(join(process.cwd(), 'content', post.category, post.subcategory, `${post.slug}.mdx`), 'utf8');
+    } catch {
+      return '';
+    }
+  })();
+  const faq = faqsLd(extractFaqsFromMdx(raw));
+  crumbs = [
+    { title: 'Family hub', href: home },
+    ...(cat ? [{ title: cat.title, href: base(listingRoute(cat.slug)) }] : []),
+    ...(cat && sub ? [{ title: sub.title, href: base(listingRoute(cat.slug, sub.slug)) }] : []),
+    { title: post.title },
+  ];
+  jsonLd = [
+    postArticleLd(post),
+    crumbsLd([
+      { name: 'Blog', url: 'https://oriz.in/blog/' },
+      { name: HUB.title, url: absoluteUrl() },
+      ...(cat ? [{ name: cat.title, url: absoluteUrl(cat.slug) }] : []),
+      ...(cat && sub ? [{ name: sub.title, url: absoluteUrl(cat.slug, sub.slug) }] : []),
+      { name: post.title, url: absoluteUrl(post.slug) },
+    ]),
+    ...(faq ? [faq] : []),
+  ];
+} else if (props.kind === 'listing') {
+  const cat = findCategory(props.category);
+  if (!cat) throw new Error(`Unknown category ${props.category}`);
+  const sub = props.subcategory ? findSubcategory(props.category, props.subcategory) : undefined;
+  const all = postsIn(posts, props.category, props.subcategory);
+  const start = (props.page - 1) * 10;
+  listing = { cat, sub, items: all.slice(start, start + 10) };
+  const name = sub ? sub.title : cat.title;
+  title = props.page > 1 ? `${name} (page ${props.page})` : name;
+  description = sub
+    ? `Guides on ${sub.title.toLowerCase()} in the ${cat.title.toLowerCase()} section of the Oriz family hub.`
+    : cat.description;
+  category = cat.slug;
+  noindex = all.length === 0;
+  crumbs = sub
+    ? [{ title: 'Family hub', href: home }, { title: cat.title, href: base(listingRoute(cat.slug)) }, { title: sub.title }]
+    : [{ title: 'Family hub', href: home }, { title: cat.title }];
+  jsonLd = [
+    crumbsLd([
+      { name: 'Blog', url: 'https://oriz.in/blog/' },
+      { name: HUB.title, url: absoluteUrl() },
+      { name: cat.title, url: absoluteUrl(cat.slug) },
+      ...(sub ? [{ name: sub.title, url: absoluteUrl(cat.slug, sub.slug) }] : []),
+    ]),
+  ];
+}
+const pageHref = (n: number) => base(listingRoute(category ?? '', listing?.sub?.slug, n)).replace('//', '/');
+const components = { Callout, Chart, GlossaryTerm, Mermaid, ToolLink, table: Table };
+---
+<HubLayout title={title} description={description} noindex={noindex} jsonLd={jsonLd} category={category}>
+  {post && Content && (
+    <div class="flex w-full items-start gap-10">
+      <article class="min-w-0 flex-1" data-pagefind-body>
+        <Crumbs items={crumbs} />
+        <p class="text-sm font-medium text-muted-foreground">
+          {post.type === 'pillar' ? 'Complete guide' : 'Guide'}{post.ymyl ? ' · Reviewed against primary Indian sources' : ''}
+        </p>
+        <h1 class="mt-1 text-3xl font-bold tracking-tight sm:text-4xl">{post.title}</h1>
+        <p class="mt-3 text-lg text-muted-foreground">{post.description}</p>
+        <dl class="mt-4 flex flex-wrap gap-x-5 gap-y-1 border-y py-3 text-sm text-muted-foreground">
+          <div class="flex gap-1"><dt class="font-medium text-foreground">Author:</dt><dd>{post.author}</dd></div>
+          <div class="flex gap-1"><dt class="font-medium text-foreground">Published:</dt><dd><time datetime={post.published}>{post.published}</time></dd></div>
+          <div class="flex gap-1"><dt class="font-medium text-foreground">Updated:</dt><dd><time datetime={post.updated}>{post.updated}</time></dd></div>
+          <div class="flex gap-1"><dt class="font-medium text-foreground">Last checked:</dt><dd><time datetime={post.lastChecked}>{post.lastChecked}</time></dd></div>
+        </dl>
+        <section aria-labelledby="tldr-heading" class="my-6 rounded-lg border bg-muted/40 p-4 leading-relaxed">
+          <h2 id="tldr-heading" class="m-0 text-sm font-semibold uppercase tracking-wide text-muted-foreground">TL;DR</h2>
+          <p class="mt-2 mb-0">{post.tldr}</p>
+        </section>
+        {headings.length > 0 && (
+          <details class="not-prose my-6 rounded-lg border bg-card p-4 xl:hidden">
+            <summary class="cursor-pointer font-semibold">On this page</summary>
+            <ul class="mt-3 grid gap-1 text-sm">
+              {headings.map((h) => <li class={h.depth === 3 ? 'pl-3' : undefined}><a href={`#${h.slug}`} class="block rounded px-1 py-0.5 text-muted-foreground hover:bg-muted hover:text-foreground">{h.text}</a></li>)}
+            </ul>
+          </details>
+        )}
+        <div class="prose prose-neutral dark:prose-invert max-w-none">
+          <Content components={components} />
+        </div>
+        {post.sources.length > 0 && (
+          <section aria-labelledby="sources-heading" class="mt-10 border-t pt-6">
+            <h2 id="sources-heading" class="text-lg font-semibold">Primary sources</h2>
+            <ol class="mt-3 grid gap-1.5 pl-5 text-sm text-muted-foreground">
+              {post.sources.map((url) => (
+                <li class="break-all"><a href={url} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-foreground">{sourceHost(url)}</a> <span class="text-xs">({url})</span></li>
+              ))}
+            </ol>
+          </section>
+        )}
+        {related.length > 0 && (
+          <section aria-labelledby="related-heading" data-pagefind-ignore="all" class="mt-10 border-t pt-6">
+            <h2 id="related-heading" class="text-lg font-semibold">Related guides</h2>
+            <ul class="mt-4 grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr))]">
+              {related.map((item) => <PostCard post={item} />)}
+            </ul>
+          </section>
+        )}
+      </article>
+      {headings.length > 0 && (
+        <aside aria-label="Table of contents" class="hidden w-60 shrink-0 xl:block">
+          <p class="mb-2 text-sm font-semibold">On this page</p>
+          <ul class="m-0 grid list-none gap-1 p-0 text-sm">
+            {headings.map((h) => <li class={h.depth === 3 ? 'pl-3' : undefined}><a href={`#${h.slug}`} class="block rounded px-1 py-0.5 text-muted-foreground hover:bg-muted hover:text-foreground">{h.text}</a></li>)}
+          </ul>
+        </aside>
+      )}
+    </div>
+  )}
+  {listing && props.kind === 'listing' && (
+    <div class="w-full">
+      <Crumbs items={crumbs} />
+      <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">{listing.sub ? listing.sub.title : listing.cat.title}{props.page > 1 && <span class="text-muted-foreground"> (page {props.page})</span>}</h1>
+      <p class="mt-2 text-lg text-muted-foreground">{description}</p>
+      {!listing.sub && (
+        <ul class="mt-6 flex list-none flex-wrap gap-2 p-0">
+          {listing.cat.subcategories.map((s) => (
+            <li><a href={base(listingRoute(listing.cat.slug, s.slug))} class={badgeVariants({ variant: 'outline' }) + ' h-auto px-3 py-1 text-sm'}>{s.title}</a></li>
+          ))}
+        </ul>
+      )}
+      {listing.items.length === 0 ? (
+        <p class="mt-8 rounded-lg border border-dashed p-6 text-muted-foreground">Guides for this topic are being written. Browse the other topics in the menu.</p>
+      ) : (
+        <ul class="mt-8 grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr))]">
+          {listing.items.map((item) => <PostCard post={item} />)}
+        </ul>
+      )}
+      {props.totalPages > 1 && (
+        <nav aria-label="Pagination" class="mt-8 flex flex-wrap items-center gap-2">
+          {Array.from({ length: props.totalPages }, (_, i) => i + 1).map((n) =>
+            n === props.page ? (
+              <span aria-current="page" class={buttonVariants({ variant: 'default', size: 'icon' })}>{n}</span>
+            ) : (
+              <a href={pageHref(n)} class={buttonVariants({ variant: 'outline', size: 'icon' })}>{n}</a>
+            ),
+          )}
+        </nav>
+      )}
+    </div>
+  )}
+</HubLayout>
