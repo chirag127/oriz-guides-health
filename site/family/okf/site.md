@@ -77,7 +77,7 @@ generated:
 
 - The site moved from Next.js 16 and fumadocs-mdx to Astro 7.5.1 (static, `base: '/blog/family'`, `outDir: out`).
   The sections above that name Next.js, fumadocs, pnpm, Pagefind and the vendored kit tarballs are out of date.
-- Shell and tokens come from `@chirag127/oriz-shell` and `@chirag127/oriz-design` (`file:../oriz-kit/packages/...`), the same look as oriz-finance.
+- Shell and tokens come from `@chirag127/oriz-shell` and `@chirag127/oriz-design` (`file:../../../../../../../oriz-misc/subs/oriz-kit/packages/...`), the same look as oriz-finance.
 - Posts load through the content collection in `src/content.config.ts` (entry id is the frontmatter slug).
   Remark plugins (mermaid, hub links, glossary) run through `markdown.processor: unified(...)` in `astro.config.mjs`.
 - Commands: `npm run typecheck`, `lint`, `test`, `build`, `check:files`. Install needs the `@astrojs/language-server` override in `package.json`.
