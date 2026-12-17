@@ -29,4 +29,4 @@ Agent rules: `AGENTS.md`. Knowledge notes: `okf/index.md`.
 
 ## License
 
-MIT
+AGPL-3.0-or-later

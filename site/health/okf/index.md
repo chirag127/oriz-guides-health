@@ -2,7 +2,7 @@
 okf_version: "0.3"
 title: Oriz health blog knowledge
 description: Content layout, frontmatter contract, MDX components and migration state for the health hub (oriz.in/blog/health/).
-license: "MIT"
+license: "AGPL-3.0-or-later"
 ---
 
 # Oriz health blog knowledge

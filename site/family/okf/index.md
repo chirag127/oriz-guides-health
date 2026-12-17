@@ -2,7 +2,7 @@
 okf_version: "0.3"
 title: Oriz Family blog hub knowledge
 description: Content layout, frontmatter, migration record and decisions for the family hub at oriz.in/blog/family/.
-license: "MIT"
+license: "AGPL-3.0-or-later"
 ---
 
 # Oriz Family blog hub knowledge
